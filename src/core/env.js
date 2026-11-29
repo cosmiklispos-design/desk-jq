@@ -24,6 +24,13 @@ export class Env {
     return new Env(this, 'var', name, value);
   }
 
+  /** This environment with the path of `$name` bound to `path` (null clears it). Path-aware bindings are set only
+      by reduce/foreach, whose loop variable is a path of the input; a general `as` binding never sets one, so a
+      `$x` bound by `as` has no path (jq-1.8.2: `path(.[] as $x | $x)` errors). */
+  withVarPath(name, path) {
+    return new Env(this, 'varpath', name, path);
+  }
+
   /** This environment with function `name` of `arity` parameters bound to `definition`. */
   withFunc(name, arity, definition) {
     return new Env(this, 'func', `${name}/${arity}`, definition);
@@ -49,6 +56,13 @@ export class Env {
   /** The value of `$name`; undefined when unbound. */
   getVar(name) {
     const value = this.lookup('var', name);
+    return value === NONE ? undefined : value;
+  }
+
+  /** The path of `$name` when a loop bound it to a path; undefined when no path is bound (a general `as`
+      binding, or a variable bound to a value that is not a path). */
+  getVarPath(name) {
+    const value = this.lookup('varpath', name);
     return value === NONE ? undefined : value;
   }
 

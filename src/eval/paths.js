@@ -63,6 +63,18 @@ function* sliceKeys(node, value, env) {
   }
 }
 
+/** A `$name` in path mode: when a loop bound it to a path (reduce/foreach set `varpath`), the pair it was bound
+    to; otherwise the identity rule (a `$x` bound by a general `as` has no path). */
+definePaths('Var', function* varPaths(node, pv, env) {
+  const value = env.getVar(node.name);
+  const bound = env.getVarPath(node.name);
+  if (bound !== undefined) {
+    yield { path: bound, value };
+    return;
+  }
+  yield { path: identical(value, pv.value) ? pv.path : null, value };
+});
+
 definePaths('Identity', function* identityPaths(_node, pv) {
   yield pv;
 });

@@ -45,8 +45,9 @@ function arrayElement(a, key) {
   return idx >= 0 && idx < a.length ? a[idx] : null;
 }
 
-// parse_slice: the [start, end] of a {start, end} slice over a length `len`, or the error jq raises.
-function sliceBounds(len, slice) {
+// parse_slice: the [start, end] of a {start, end} slice over a length `len`, or the error jq raises. Exported for
+// setpath and delpaths (L28), which assign and delete by the same bounds.
+export function sliceBounds(len, slice) {
   let from = hasKey(slice, 'start') ? slice.start : undefined;
   let to = hasKey(slice, 'end') ? slice.end : undefined;
   if (from === null) from = 0;

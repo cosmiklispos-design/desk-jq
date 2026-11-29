@@ -1,7 +1,9 @@
 // The public API (leaf L01-api, DESIGN.md "The public API"). jq(filter, input) returns an iterator of the outputs of
 // the jq program `filter` on the JSON value `input`, each output a plain JSON value; the outputs before a runtime
 // error are yielded before it throws. A program that does not compile throws a JqCompileError at the call; a runtime
-// error throws a JqError whose `value` is what jq's `try F catch .` would see.
+// error throws a JqError whose `value` is what jq's `try F catch .` would see. Implemented leaves: the full core
+// (G01), paths and control (L22-L31, L26-L27), collections and math (L33-L36, L38-L49, L55-L67, L74-L80); see the
+// README and the per-leaf tests under test/ for the covered surface.
 
 import './modules.js';
 import { compile } from './compile.js';

@@ -1,3 +1,5 @@
+[![make.fun](https://make.fun/badge/desk-spec-jq-20261127.svg)](https://make.fun/bounty/desk-spec-jq-20261127) [![rank](https://make.fun/badge/desk-spec-jq-20261127/cosmiklispos-design/desk-jq/rank.svg)](https://make.fun/bounty/desk-spec-jq-20261127) [![reward](https://make.fun/badge/desk-spec-jq-20261127/cosmiklispos-design/desk-jq/reward.svg)](https://make.fun/bounty/desk-spec-jq-20261127)
+
 <p align="center">
   <a href="https://make.fun">
     <picture>

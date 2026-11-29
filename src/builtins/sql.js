@@ -1,20 +1,43 @@
-// L78-sql: the SQL-style builtins INDEX(idx), INDEX(stream; idx), IN(s), IN(source; s), JOIN with two, three and four
-// arguments. Its row is in DESIGN.md "Leaves". The seed's stub: everything it registers throws this leaf's
-// not-implemented JqError; the leaf's pull request replaces it whole.
+// L78-sql: INDEX, IN and JOIN, jq's SQL-ish operators. Its row is in
+// DESIGN.md "Leaves". These are jq's own definitions (builtin.jq), so they
+// are jq-source builtins: INDEX builds an object keyed by the string of the
+// index expression, IN answers whether any value of one stream equals any
+// value of another, JOIN pairs each value with the index's row for its key.
 
-import { notImplemented } from '../core/errors.js';
 import { defineBuiltin } from '../core/registry.js';
 
-const LEAF = 'L78-sql';
-// A gen-form stub: it raises on its first step, before any argument runs, so no case passes on it vacuously.
-function* stub() {
-  yield notImplemented(LEAF);
-}
-
-defineBuiltin({ name: 'INDEX', arity: 1, gen: stub });
-defineBuiltin({ name: 'INDEX', arity: 2, gen: stub });
-defineBuiltin({ name: 'IN', arity: 1, gen: stub });
-defineBuiltin({ name: 'IN', arity: 2, gen: stub });
-defineBuiltin({ name: 'JOIN', arity: 2, gen: stub });
-defineBuiltin({ name: 'JOIN', arity: 3, gen: stub });
-defineBuiltin({ name: 'JOIN', arity: 4, gen: stub });
+defineBuiltin({
+  name: 'INDEX', arity: 2,
+  params: ['stream', 'idx_expr'],
+  body: 'reduce stream as $row ({}; .[$row | idx_expr | tostring] = $row)',
+});
+defineBuiltin({
+  name: 'INDEX', arity: 1,
+  params: ['idx_expr'],
+  body: 'INDEX(.[]; idx_expr)',
+});
+defineBuiltin({
+  name: 'IN', arity: 1,
+  params: ['s'],
+  body: 'any(s == .; .)',
+});
+defineBuiltin({
+  name: 'IN', arity: 2,
+  params: ['src', 's'],
+  body: 'any(src == s; .)',
+});
+defineBuiltin({
+  name: 'JOIN', arity: 2,
+  params: ['$idx', 'idx_expr'],
+  body: '[.[] | [., $idx[idx_expr]]]',
+});
+defineBuiltin({
+  name: 'JOIN', arity: 3,
+  params: ['$idx', 'stream', 'idx_expr'],
+  body: 'stream | [., $idx[idx_expr]]',
+});
+defineBuiltin({
+  name: 'JOIN', arity: 4,
+  params: ['$idx', 'stream', 'idx_expr', 'join_expr'],
+  body: 'stream | [., $idx[idx_expr]] | join_expr',
+});
